@@ -1,3 +1,25 @@
-(text-to-knowledge-graph-process.md is a markdown documentation file, which should not be ignored)
+```
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg-info/
 
-Nothing to output.
+# Dependencies
+.venv/
+venv/
+env/
+.env
+.env.local
+.env.*
+.env~*
+
+# Build artifacts
+build/
+dist/
+*.egg
+*.whl
+```

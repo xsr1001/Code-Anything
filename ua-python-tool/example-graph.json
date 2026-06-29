@@ -1,0 +1,121 @@
+{
+  "version": "1.0.0",
+  "kind": "codebase",
+  "project": {
+    "name": "示例项目",
+    "languages": [
+      "TypeScript",
+      "Python"
+    ],
+    "frameworks": [
+      "React",
+      "Express"
+    ],
+    "description": "一个现代化的全栈 Web 应用程序",
+    "analyzedAt": "2024-01-15T10:00:00Z",
+    "gitCommitHash": "abc123"
+  },
+  "nodes": [
+    {
+      "id": "file:src/auth/auth.service.ts",
+      "type": "file",
+      "name": "auth.service.ts",
+      "filePath": "src/auth/auth.service.ts",
+      "summary": "处理用户认证和令牌管理",
+      "tags": [
+        "auth",
+        "security",
+        "jwt"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:AuthService",
+      "type": "class",
+      "name": "AuthService",
+      "filePath": "src/auth/auth.service.ts",
+      "summary": "认证服务类，提供登录、登出和令牌验证功能",
+      "tags": [
+        "auth",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:login",
+      "type": "function",
+      "name": "login",
+      "filePath": "src/auth/auth.service.ts",
+      "summary": "用户登录函数，验证凭据并返回 JWT",
+      "tags": [
+        "auth",
+        "login"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/api/user.controller.ts",
+      "type": "file",
+      "name": "user.controller.ts",
+      "filePath": "src/api/user.controller.ts",
+      "summary": "用户相关的 API 控制器",
+      "tags": [
+        "api",
+        "controller",
+        "users"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:UserController",
+      "type": "class",
+      "name": "UserController",
+      "filePath": "src/api/user.controller.ts",
+      "summary": "处理用户 CRUD 操作的控制器",
+      "tags": [
+        "api",
+        "controller"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "class:UserController",
+      "target": "class:AuthService",
+      "type": "calls",
+      "direction": "forward",
+      "description": "调用认证服务进行用户验证",
+      "weight": 0.9
+    },
+    {
+      "source": "function:login",
+      "target": "class:AuthService",
+      "type": "contains",
+      "direction": "backward",
+      "weight": 1.0
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:api-layer",
+      "name": "API Layer",
+      "description": "HTTP endpoints and controllers",
+      "nodeIds": [
+        "file:src/api/user.controller.ts",
+        "class:UserController"
+      ]
+    },
+    {
+      "id": "layer:service-layer",
+      "name": "Service Layer",
+      "description": "Business logic and services",
+      "nodeIds": [
+        "file:src/auth/auth.service.ts",
+        "class:AuthService",
+        "function:login"
+      ]
+    }
+  ],
+  "tour": []
+}
