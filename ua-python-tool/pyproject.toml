@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ua-tool"
+version = "0.1.0"
+description = "轻量级代码图谱生成和 LLM 上下文构建工具"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "UA Tool Team"}
+]
+keywords = ["knowledge-graph", "llm", "code-analysis", "context-builder"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "fuzzywuzzy>=0.18.0",
+    "python-Levenshtein>=0.23.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/ua-python-tool"
+Repository = "https://github.com/your-org/ua-python-tool.git"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ua_tool*"]
